@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Blockchain Land Rental & Leasing</title>
+
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+    
+      tailwind.config = {
+        darkMode: "class",
+      };
+    </script>
+
+    <style>
+      
+      .app-section {
+        display: none;
+      }
+      .app-section.active {
+        display: block;
+      }
+    </style>
+  </head>
+
+  <body class="h-full bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100">
+    <div class="min-h-screen flex">
+      
+      <aside
+        class="w-64 bg-white dark:bg-gray-950 border-r border-gray-200 dark:border-gray-800 flex flex-col"
+      >
+        <div class="p-4 border-b border-gray-200 dark:border-gray-800">
+          <h1 class="text-lg font-bold text-indigo-600 dark:text-indigo-400">
+            Land Lease DApp
+          </h1>
+          <p class="text-xs text-gray-500 dark:text-gray-400">
+            Blockchain-based Land Rental & Leasing
+          </p>
+        </div>
+
+        <nav class="flex-1 p-3 space-y-4 text-sm">
+          
+          <div>
+            <p class="font-semibold text-gray-500 dark:text-gray-400 mb-2">
+              Wallet
+            </p>
+            <button
+              id="connectButton"
+              class="w-full text-left px-3 py-2 rounded-lg bg-indigo-600 text-white hover:bg-indigo-700 text-sm mb-2"
+            >
+              Connect MetaMask
+            </button>
+            <p
+              id="walletAddress"
+              class="text-xs text-gray-600 dark:text-gray-300 break-all"
+            >
+              Not connected
+            </p>
+          </div>
+
+          
+          <div>
+            <p class="font-semibold text-gray-500 dark:text-gray-400 mb-2">
+              Land Management
+            </p>
+            <button
+              data-section="section-register"
+              class="nav-btn w-full text-left px-3 py-2 rounded-lg hover:bg-indigo-50 dark:hover:bg-gray-800"
+            >
+              Register Land
+            </button>
+            <button
+              data-section="section-list"
+              class="nav-btn w-full text-left px-3 py-2 rounded-lg hover:bg-indigo-50 dark:hover:bg-gray-800"
+            >
+              List Land for Lease
+            </button>
+            <button
+              data-section="section-media"
+              class="nav-btn w-full text-left px-3 py-2 rounded-lg hover:bg-indigo-50 dark:hover:bg-gray-800"
+            >
+              Set Land Media (IPFS)
+            </button>
+          </div>
+
+          
+          <div>
+            <p class="font-semibold text-gray-500 dark:text-gray-400 mb-2">
+              Lease Operations
+            </p>
+            <button
+              data-section="section-start-lease"
+              class="nav-btn w-full text-left px-3 py-2 rounded-lg hover:bg-indigo-50 dark:hover:bg-gray-800"
+            >
+              Start Lease (Tenant)
+            </button>
+            <button
+              data-section="section-pay-rent"
+              class="nav-btn w-full text-left px-3 py-2 rounded-lg hover:bg-indigo-50 dark:hover:bg-gray-800"
+            >
+              Pay Monthly Rent
+            </button>
+            <button
+              data-section="section-end-lease"
+              class="nav-btn w-full text-left px-3 py-2 rounded-lg hover:bg-indigo-50 dark:hover:bg-gray-800"
+            >
+              Mutual End Lease
+            </button>
+          </div>
+
+          
+          <div>
+            <p class="font-semibold text-gray-500 dark:text-gray-400 mb-2">
+              View & Analytics
+            </p>
+            <button
+              data-section="section-active-leases"
+              class="nav-btn w-full text-left px-3 py-2 rounded-lg hover:bg-indigo-50 dark:hover:bg-gray-800"
+            >
+              Show Active Leases
+            </button>
+            <button
+              data-section="section-view-land"
+              class="nav-btn w-full text-left px-3 py-2 rounded-lg hover:bg-indigo-50 dark:hover:bg-gray-800"
+            >
+              View Land Details
+            </button>
+            <button
+              data-section="section-view-lease"
+              class="nav-btn w-full text-left px-3 py-2 rounded-lg hover:bg-indigo-50 dark:hover:bg-gray-800"
+            >
+              View Lease Details & Money Flow
+            </button>
+          </div>
+
+          
+          <div>
+            <p class="font-semibold text-gray-500 dark:text-gray-400 mb-2">
+              Balances
+            </p>
+            <button
+              data-section="section-balances"
+              class="nav-btn w-full text-left px-3 py-2 rounded-lg hover:bg-indigo-50 dark:hover:bg-gray-800"
+            >
+              Withdraw / View Balances
+            </button>
+          </div>
+        </nav>
+
+        
+        <div
+          class="p-3 border-t border-gray-200 dark:border-gray-800 flex items-center justify-between text-xs"
+        >
+          <span class="text-gray-500 dark:text-gray-400">Theme</span>
+          <button
+            id="themeToggle"
+            class="px-3 py-1 rounded-full border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-200 text-xs flex items-center gap-1"
+          >
+            <span id="themeIcon">🌞</span>
+            <span id="themeLabel">Light</span>
+          </button>
+        </div>
+      </aside>
+
+      
+      <main class="flex-1 flex flex-col">
+        
+        <header
+          class="flex items-center justify-between px-6 py-3 border-b border-gray-200 dark:border-gray-800 bg-white/80 dark:bg-gray-950/80 backdrop-blur"
+        >
+          <div>
+            <h2 class="text-lg font-semibold">Dashboard</h2>
+            <p class="text-xs text-gray-500 dark:text-gray-400">
+              Manage lands, leases, and on-chain payments
+            </p>
+          </div>
+          <div class="text-right text-xs text-gray-500 dark:text-gray-400">
+            <p>Network: <span class="font-mono">Ganache (Local)</span></p>
+            <p>Storage: <span class="font-mono">IPFS for media & docs</span></p>
+          </div>
+        </header>
+
+        
+        <section class="flex-1 overflow-y-auto p-4 md:p-6 space-y-6">
+          
+          <section
+            id="section-register"
+            class="app-section active"
+          >
+            <div
+              class="bg-white dark:bg-gray-950 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 p-5"
+            >
+              <h2 class="text-lg font-semibold mb-1">Register Land</h2>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+                Land owner creates a new land record on-chain with basic
+                details.
+              </p>
+
+              <form id="registerLandForm" class="space-y-4">
+                <div>
+                  <label
+                    class="block text-xs font-medium mb-1"
+                    for="landLocation"
+                    >Location</label
+                  >
+                  <input
+                    type="text"
+                    id="landLocation"
+                    required
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="e.g. Hyderabad, Telangana"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-medium mb-1" for="landSize"
+                    >Size</label
+                  >
+                  <input
+                    type="text"
+                    id="landSize"
+                    required
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder='e.g. "2 acres"'
+                  />
+                </div>
+
+                <div>
+                  <label
+                    class="block text-xs font-medium mb-1"
+                    for="landDescription"
+                    >Description</label
+                  >
+                  <input
+                    type="text"
+                    id="landDescription"
+                    required
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="e.g. Suitable for organic farming"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700"
+                >
+                  Register Land
+                </button>
+              </form>
+
+              <p
+                id="registerStatus"
+                class="mt-3 text-xs text-gray-600 dark:text-gray-300"
+              ></p>
+            </div>
+          </section>
+
+          
+          <section id="section-list" class="app-section">
+            <div
+              class="bg-white dark:bg-gray-950 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 p-5"
+            >
+              <h2 class="text-lg font-semibold mb-1">List Land for Lease</h2>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+                After registration, the owner sets rent and deposit to make the
+                land available for tenants.
+              </p>
+
+              <form id="listLandForm" class="space-y-4">
+                <div>
+                  <label
+                    class="block text-xs font-medium mb-1"
+                    for="listLandId"
+                    >Land ID</label
+                  >
+                  <input
+                    type="number"
+                    id="listLandId"
+                    required
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="e.g. 1"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    class="block text-xs font-medium mb-1"
+                    for="monthlyRent"
+                    >Monthly Rent (in wei)</label
+                  >
+                  <input
+                    type="text"
+                    id="monthlyRent"
+                    required
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="e.g. 10000000000000000 (0.01 ETH)"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    class="block text-xs font-medium mb-1"
+                    for="securityDeposit"
+                    >Security Deposit (in wei)</label
+                  >
+                  <input
+                    type="text"
+                    id="securityDeposit"
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="e.g. 20000000000000000 (0.02 ETH)"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700"
+                >
+                  List Land
+                </button>
+              </form>
+
+              <p
+                id="listStatus"
+                class="mt-3 text-xs text-gray-600 dark:text-gray-300"
+              ></p>
+            </div>
+          </section>
+
+          
+          <section id="section-media" class="app-section">
+            <div
+              class="bg-white dark:bg-gray-950 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 p-5"
+            >
+              <h2 class="text-lg font-semibold mb-1">Set Land Media (IPFS)</h2>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+                Attach land images and registration document via IPFS CIDs.
+                These are fetched off-chain from IPFS gateways.
+              </p>
+
+              <form id="setLandMediaForm" class="space-y-4">
+                <div>
+                  <label
+                    class="block text-xs font-medium mb-1"
+                    for="setMediaLandId"
+                    >Land ID</label
+                  >
+                  <input
+                    type="number"
+                    id="setMediaLandId"
+                    required
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="e.g. 1"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    class="block text-xs font-medium mb-1"
+                    for="setMediaImageCid"
+                    >Land Image IPFS CID</label
+                  >
+                  <input
+                    type="text"
+                    id="setMediaImageCid"
+                    placeholder="e.g. QmImageCid..."
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    class="block text-xs font-medium mb-1"
+                    for="setMediaDocCid"
+                    >Registration Document IPFS CID</label
+                  >
+                  <input
+                    type="text"
+                    id="setMediaDocCid"
+                    placeholder="e.g. QmDocCid..."
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700"
+                >
+                  Save Media
+                </button>
+              </form>
+
+              <p
+                id="setMediaStatus"
+                class="mt-3 text-xs text-gray-600 dark:text-gray-300"
+              ></p>
+            </div>
+          </section>
+
+          
+          <section id="section-start-lease" class="app-section">
+            <div
+              class="bg-white dark:bg-gray-950 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 p-5"
+            >
+              <h2 class="text-lg font-semibold mb-1">Start Lease (Tenant)</h2>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+                Tenant accepts a listed land by paying security deposit + first
+                month’s rent.
+              </p>
+
+              <form id="startLeaseForm" class="space-y-4">
+                <div>
+                  <label
+                    class="block text-xs font-medium mb-1"
+                    for="startLeaseLandId"
+                    >Land ID</label
+                  >
+                  <input
+                    type="number"
+                    id="startLeaseLandId"
+                    required
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="e.g. 1"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    class="block text-xs font-medium mb-1"
+                    for="leaseDuration"
+                    >Duration (months)</label
+                  >
+                  <input
+                    type="number"
+                    id="leaseDuration"
+                    required
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="e.g. 6"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    class="block text-xs font-medium mb-1"
+                    for="startMonthlyRent"
+                    >Monthly Rent (in wei)</label
+                  >
+                  <input
+                    type="text"
+                    id="startMonthlyRent"
+                    required
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="must match the listed rent"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    class="block text-xs font-medium mb-1"
+                    for="startSecurityDeposit"
+                    >Security Deposit (in wei)</label
+                  >
+                  <input
+                    type="text"
+                    id="startSecurityDeposit"
+                    required
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="must match the listed deposit"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700"
+                >
+                  Start Lease
+                </button>
+              </form>
+
+              <p
+                id="startLeaseStatus"
+                class="mt-3 text-xs text-gray-600 dark:text-gray-300"
+              ></p>
+            </div>
+          </section>
+
+          
+          <section id="section-pay-rent" class="app-section">
+            <div
+              class="bg-white dark:bg-gray-950 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 p-5"
+            >
+              <h2 class="text-lg font-semibold mb-1">Pay Monthly Rent</h2>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+                Tenant pays each subsequent month’s rent on-chain.
+              </p>
+
+              <form id="payRentForm" class="space-y-4">
+                <div>
+                  <label
+                    class="block text-xs font-medium mb-1"
+                    for="payLeaseId"
+                    >Lease ID</label
+                  >
+                  <input
+                    type="number"
+                    id="payLeaseId"
+                    required
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="e.g. 1"
+                  />
+                </div>
+
+                <div>
+                  <label
+                    class="block text-xs font-medium mb-1"
+                    for="payMonthlyRentAmount"
+                    >Monthly Rent (in wei)</label
+                  >
+                  <input
+                    type="text"
+                    id="payMonthlyRentAmount"
+                    required
+                    class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="must match lease monthly rent"
+                  />
+                </div>
+
+                <button
+                  type="submit"
+                  class="px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-medium hover:bg-indigo-700"
+                >
+                  Pay Rent
+                </button>
+              </form>
+
+              <p
+                id="payRentStatus"
+                class="mt-3 text-xs text-gray-600 dark:text-gray-300"
+              ></p>
+            </div>
+          </section>
+
+          
+          <section id="section-end-lease" class="app-section">
+            <div class="grid md:grid-cols-2 gap-4">
+              
+              <div
+                class="bg-white dark:bg-gray-950 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 p-5"
+              >
+                <h2 class="text-lg font-semibold mb-1">
+                  Request End of Lease (Mutual)
+                </h2>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+                  Either owner or tenant can request early termination. A 50/50
+                  split of deposit is applied on early mutual ends.
+                </p>
+
+                <form id="requestEndLeaseForm" class="space-y-4">
+                  <div>
+                    <label
+                      class="block text-xs font-medium mb-1"
+                      for="requestEndLeaseId"
+                      >Lease ID</label
+                    >
+                    <input
+                      type="number"
+                      id="requestEndLeaseId"
+                      required
+                      class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      placeholder="e.g. 1"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="px-4 py-2 rounded-lg bg-amber-500 text-white text-sm font-medium hover:bg-amber-600"
+                  >
+                    Request End Lease
+                  </button>
+                </form>
+
+                <p
+                  id="requestEndLeaseStatus"
+                  class="mt-3 text-xs text-gray-600 dark:text-gray-300"
+                ></p>
+              </div>
+
+              
+              <div
+                class="bg-white dark:bg-gray-950 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 p-5"
+              >
+                <h2 class="text-lg font-semibold mb-1">
+                  Confirm End of Lease (Mutual)
+                </h2>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+                  The other party confirms. Deposit is then distributed
+                  according to rules (full refund or split).
+                </p>
+
+                <form id="confirmEndLeaseForm" class="space-y-4">
+                  <div>
+                    <label
+                      class="block text-xs font-medium mb-1"
+                      for="confirmEndLeaseId"
+                      >Lease ID</label
+                    >
+                    <input
+                      type="number"
+                      id="confirmEndLeaseId"
+                      required
+                      class="w-full px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                      placeholder="e.g. 1"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    class="px-4 py-2 rounded-lg bg-red-600 text-white text-sm font-medium hover:bg-red-700"
+                  >
+                    Confirm End Lease
+                  </button>
+                </form>
+
+                <p
+                  id="confirmEndLeaseStatus"
+                  class="mt-3 text-xs text-gray-600 dark:text-gray-300"
+                ></p>
+              </div>
+            </div>
+          </section>
+
+          
+          <section id="section-active-leases" class="app-section">
+            <div
+              class="bg-white dark:bg-gray-950 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 p-5"
+            >
+              <div class="flex items-center justify-between mb-3">
+                <div>
+                  <h2 class="text-lg font-semibold mb-1">
+                    Show All Active Leases
+                  </h2>
+                  <p class="text-xs text-gray-500 dark:text-gray-400">
+                    Lists all currently active leases, useful for admin and
+                    owner overviews.
+                  </p>
+                </div>
+                <button
+                  id="showActiveLeasesButton"
+                  class="px-3 py-2 rounded-lg bg-indigo-600 text-white text-xs font-medium hover:bg-indigo-700"
+                >
+                  Refresh Active Leases
+                </button>
+              </div>
+
+              <div
+                id="activeLeasesResult"
+                class="text-xs text-gray-700 dark:text-gray-200 space-y-1"
+              ></div>
+            </div>
+          </section>
+
+          
+          <section id="section-view-land" class="app-section">
+            <div
+              class="bg-white dark:bg-gray-950 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 p-5"
+            >
+              <h2 class="text-lg font-semibold mb-1">View Land Details</h2>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+                Fetches on-chain land info plus any linked IPFS media.
+              </p>
+
+              <form id="viewLandForm" class="flex items-center gap-2 mb-4">
+                <label class="text-xs font-medium" for="viewLandId">
+                  Land ID:
+                </label>
+                <input
+                  type="number"
+                  id="viewLandId"
+                  required
+                  class="px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  placeholder="e.g. 1"
+                />
+                <button
+                  type="submit"
+                  class="px-3 py-2 rounded-lg bg-indigo-600 text-white text-xs font-medium hover:bg-indigo-700"
+                >
+                  View Land
+                </button>
+              </form>
+
+              <div
+                id="viewLandResult"
+                class="text-xs text-gray-700 dark:text-gray-200 space-y-1"
+              ></div>
+            </div>
+          </section>
+
+          
+          <section id="section-view-lease" class="app-section">
+            <div class="grid md:grid-cols-2 gap-4">
+              <div
+                class="bg-white dark:bg-gray-950 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 p-5"
+              >
+                <h2 class="text-lg font-semibold mb-1">View Lease Details</h2>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+                  Shows full lease state (owner, tenant, duration, status,
+                  etc.).
+                </p>
+
+                <form id="viewLeaseForm" class="flex items-center gap-2 mb-4">
+                  <label class="text-xs font-medium" for="viewLeaseId">
+                    Lease ID:
+                  </label>
+                  <input
+                    type="number"
+                    id="viewLeaseId"
+                    required
+                    class="px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-transparent text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                    placeholder="e.g. 1"
+                  />
+                  <button
+                    type="submit"
+                    class="px-3 py-2 rounded-lg bg-indigo-600 text-white text-xs font-medium hover:bg-indigo-700"
+                  >
+                    View Lease
+                  </button>
+                </form>
+
+                <div
+                  id="viewLeaseResult"
+                  class="text-xs text-gray-700 dark:text-gray-200 space-y-1"
+                ></div>
+              </div>
+
+              <div
+                class="bg-white dark:bg-gray-950 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 p-5"
+              >
+                <h2 class="text-lg font-semibold mb-1">
+                  Money Flow Explanation
+                </h2>
+                <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+                  Explains how rent and deposits move between tenant, owner and
+                  the contract.
+                </p>
+
+                <div
+                  id="moneyFlowExplanation"
+                  class="text-xs text-gray-700 dark:text-gray-200 space-y-1 border border-dashed border-gray-300 dark:border-gray-700 rounded-lg p-3"
+                ></div>
+              </div>
+            </div>
+          </section>
+
+          
+          <section id="section-balances" class="app-section">
+            <div
+              class="bg-white dark:bg-gray-950 rounded-xl shadow-sm border border-gray-200 dark:border-gray-800 p-5"
+            >
+              <h2 class="text-lg font-semibold mb-1">
+                Withdraw & View Balances
+              </h2>
+              <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">
+                Deposit refunds and penalty shares accumulate here and can be
+                withdrawn by owner/tenant.
+              </p>
+
+              <div class="flex flex-col md:flex-row gap-4">
+                <div class="flex-1 space-y-2 text-xs">
+                  <p>
+                    <strong>Your Owner Balance:</strong>
+                    <span id="ownerBalanceDisplay">0 wei</span>
+                  </p>
+                  <p>
+                    <strong>Your Tenant Balance:</strong>
+                    <span id="tenantBalanceDisplay">0 wei</span>
+                  </p>
+
+                  <button
+                    id="refreshBalancesButton"
+                    class="mt-2 px-3 py-2 rounded-lg bg-slate-600 text-white text-xs font-medium hover:bg-slate-700"
+                  >
+                    Refresh Balances
+                  </button>
+                </div>
+
+                <div class="flex-1 space-y-3 text-xs">
+                  <div>
+                    <button
+                      id="withdrawOwnerButton"
+                      class="px-3 py-2 rounded-lg bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700"
+                    >
+                      Withdraw Owner Balance
+                    </button>
+                    <p
+                      id="withdrawOwnerStatus"
+                      class="mt-1 text-gray-600 dark:text-gray-300"
+                    ></p>
+                  </div>
+
+                  <div>
+                    <button
+                      id="withdrawTenantButton"
+                      class="px-3 py-2 rounded-lg bg-emerald-600 text-white text-xs font-medium hover:bg-emerald-700"
+                    >
+                      Withdraw Tenant Balance
+                    </button>
+                    <p
+                      id="withdrawTenantStatus"
+                      class="mt-1 text-gray-600 dark:text-gray-300"
+                    ></p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+    </div>
+
+    
+    <script>
+      
+      function showSection(id) {
+        document
+          .querySelectorAll(".app-section")
+          .forEach((sec) => sec.classList.remove("active"));
+        const target = document.getElementById(id);
+        if (target) target.classList.add("active");
+
+        
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          if (btn.dataset.section === id) {
+            btn.classList.add(
+              "bg-indigo-100",
+              "dark:bg-gray-800",
+              "font-semibold"
+            );
+          } else {
+            btn.classList.remove(
+              "bg-indigo-100",
+              "dark:bg-gray-800",
+              "font-semibold"
+            );
+          }
+        });
+      }
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sectionId = btn.dataset.section;
+          showSection(sectionId);
+        });
+      });
+
+      
+      showSection("section-register");
+
+      
+      const themeToggle = document.getElementById("themeToggle");
+      const themeIcon = document.getElementById("themeIcon");
+      const themeLabel = document.getElementById("themeLabel");
+
+      function applyTheme(theme) {
+        const html = document.documentElement;
+        if (theme === "dark") {
+          html.classList.add("dark");
+          themeIcon.textContent = "🌙";
+          themeLabel.textContent = "Dark";
+        } else {
+          html.classList.remove("dark");
+          themeIcon.textContent = "🌞";
+          themeLabel.textContent = "Light";
+        }
+        localStorage.setItem("theme", theme);
+      }
+
+      
+      const savedTheme = localStorage.getItem("theme") || "light";
+      applyTheme(savedTheme);
+
+      themeToggle.addEventListener("click", () => {
+        const current = localStorage.getItem("theme") || "light";
+        const next = current === "light" ? "dark" : "light";
+        applyTheme(next);
+      });
+    </script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/5.7.2/ethers.umd.min.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
